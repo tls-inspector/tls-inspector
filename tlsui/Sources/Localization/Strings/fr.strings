@@ -129,6 +129,22 @@ Remote Address	Adresse distante
 Renew Certificate '{domain}'	Renouveler le certificat '{0}'
 Reset to default settings	Revenir aux paramètres par défaut
 Review or update the reminder in the Reminders app	Consultez ou mettez à jour le rappel dans l’application Rappels.
+# TODO
+RevocationReasonAaCompromise	AA compromise
+# TODO
+RevocationReasonAffiliationChanged	affiliation changed
+# TODO
+RevocationReasonCaCompromise	CA compromised
+# TODO
+RevocationReasonCessationOfOperation	cessation of operation
+# TODO
+RevocationReasonKeyCompromise	key compromised
+# TODO
+RevocationReasonPrivilegeWithdrawn	privilege withdrawn
+# TODO
+RevocationReasonSuperseded	superseded
+# TODO
+RevocationReasonUnknown	unknown
 Revoked: {reason}	Révoqué : {0}
 Root	Racine
 Root CA Certificates	Certificats racine de confiance

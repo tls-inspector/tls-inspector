@@ -35,10 +35,10 @@ public enum SupportedLanguages: String, Sendable, Hashable, Identifiable, CaseIt
     public var percentTranslated: Int {
         switch self {
         case .English: return 100
-        case .German: return 97
-        case .Spanish: return 41
-        case .French: return 96
-        case .Dutch: return 42
+        case .German: return 93
+        case .Spanish: return 40
+        case .French: return 92
+        case .Dutch: return 40
         case .Polish: return 100
         }
     }
@@ -2204,6 +2204,142 @@ public final class Localize {
             return "Review or update the reminder in the Reminders app"
         case .Polish:
             return "Sprawdź lub zaktualizuj przypomnienie w aplikacji Przypomnienia"
+        }
+    }
+    // key: RevocationReasonAaCompromise
+    public static func revocationreasonaacompromise() -> String {
+        switch currentLanguage {
+        case .English:
+            return "AA compromise"
+        case .German:
+            return "AA compromise"
+        case .Spanish:
+            return "AA compromise"
+        case .French:
+            return "AA compromise"
+        case .Dutch:
+            return "AA compromise"
+        case .Polish:
+            return "kompromitacja urzędu atrybutów (AA)"
+        }
+    }
+    // key: RevocationReasonAffiliationChanged
+    public static func revocationreasonaffiliationchanged() -> String {
+        switch currentLanguage {
+        case .English:
+            return "affiliation changed"
+        case .German:
+            return "affiliation changed"
+        case .Spanish:
+            return "affiliation changed"
+        case .French:
+            return "affiliation changed"
+        case .Dutch:
+            return "affiliation changed"
+        case .Polish:
+            return "zmiana przynależności"
+        }
+    }
+    // key: RevocationReasonCaCompromise
+    public static func revocationreasoncacompromise() -> String {
+        switch currentLanguage {
+        case .English:
+            return "CA compromised"
+        case .German:
+            return "CA compromised"
+        case .Spanish:
+            return "CA compromised"
+        case .French:
+            return "CA compromised"
+        case .Dutch:
+            return "CA compromised"
+        case .Polish:
+            return "kompromitacja urzędu certyfikacji (CA)"
+        }
+    }
+    // key: RevocationReasonCessationOfOperation
+    public static func revocationreasoncessationofoperation() -> String {
+        switch currentLanguage {
+        case .English:
+            return "cessation of operation"
+        case .German:
+            return "cessation of operation"
+        case .Spanish:
+            return "cessation of operation"
+        case .French:
+            return "cessation of operation"
+        case .Dutch:
+            return "cessation of operation"
+        case .Polish:
+            return "zakończenie działalności"
+        }
+    }
+    // key: RevocationReasonKeyCompromise
+    public static func revocationreasonkeycompromise() -> String {
+        switch currentLanguage {
+        case .English:
+            return "key compromised"
+        case .German:
+            return "key compromised"
+        case .Spanish:
+            return "key compromised"
+        case .French:
+            return "key compromised"
+        case .Dutch:
+            return "key compromised"
+        case .Polish:
+            return "kompromitacja klucza prywatnego"
+        }
+    }
+    // key: RevocationReasonPrivilegeWithdrawn
+    public static func revocationreasonprivilegewithdrawn() -> String {
+        switch currentLanguage {
+        case .English:
+            return "privilege withdrawn"
+        case .German:
+            return "privilege withdrawn"
+        case .Spanish:
+            return "privilege withdrawn"
+        case .French:
+            return "privilege withdrawn"
+        case .Dutch:
+            return "privilege withdrawn"
+        case .Polish:
+            return "cofnięcie uprawnień"
+        }
+    }
+    // key: RevocationReasonSuperseded
+    public static func revocationreasonsuperseded() -> String {
+        switch currentLanguage {
+        case .English:
+            return "superseded"
+        case .German:
+            return "superseded"
+        case .Spanish:
+            return "superseded"
+        case .French:
+            return "superseded"
+        case .Dutch:
+            return "superseded"
+        case .Polish:
+            return "zastąpienie nowym certyfikatem"
+        }
+    }
+    // key: RevocationReasonUnknown
+    public static func revocationreasonunknown() -> String {
+        switch currentLanguage {
+        case .English:
+            return "unknown"
+        case .German:
+            return "unknown"
+        case .Spanish:
+            return "unknown"
+        case .French:
+            return "unknown"
+        case .Dutch:
+            return "unknown"
+        case .Polish:
+            return "powód nieznany"
         }
     }
     // key: Revoked: {reason}

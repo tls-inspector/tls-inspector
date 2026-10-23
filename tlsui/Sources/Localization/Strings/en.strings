@@ -125,6 +125,14 @@ Remote Address	Remote Address
 Renew Certificate '{domain}'	Renew Certificate '{0}'
 Reset to default settings	Reset to default settings
 Review or update the reminder in the Reminders app	Review or update the reminder in the Reminders app
+RevocationReasonAaCompromise	AA compromise
+RevocationReasonAffiliationChanged	affiliation changed
+RevocationReasonCaCompromise	CA compromised
+RevocationReasonCessationOfOperation	cessation of operation
+RevocationReasonKeyCompromise	key compromised
+RevocationReasonPrivilegeWithdrawn	privilege withdrawn
+RevocationReasonSuperseded	superseded
+RevocationReasonUnknown	unknown
 Revoked: {reason}	Revoked: {0}
 Root	Root
 Root CA Certificates	Root CA Certificates

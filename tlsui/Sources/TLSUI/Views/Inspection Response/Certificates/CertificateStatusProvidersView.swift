@@ -55,7 +55,7 @@ private struct StatusView: View {
                 HStack {
                     if result.revoked {
                         Image(systemName: "multiply.circle.fill").foregroundStyle(.red)
-                        Text(Localize.revokedreason(reason: result.revocationReason?.rawValue ?? "unknown"))
+                        Text(Localize.revokedreason(reason: (result.revocationReason ?? .unknown).Localized()))
                     } else {
                         Image(systemName: "checkmark.circle").foregroundStyle(.green)
                         Text(Localize.notrevoked())

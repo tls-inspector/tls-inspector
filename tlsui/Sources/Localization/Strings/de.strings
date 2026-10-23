@@ -128,6 +128,22 @@ Remote Address	Entfernte Adresse
 Renew Certificate '{domain}'	Zertifikat erneuern '{0}'
 Reset to default settings	Auf Standardeinstellungen zurücksetzen
 Review or update the reminder in the Reminders app	Überprüfen oder aktualisieren Sie die Erinnerung in der Erinnerungs-App
+# TODO
+RevocationReasonAaCompromise	AA compromise
+# TODO
+RevocationReasonAffiliationChanged	affiliation changed
+# TODO
+RevocationReasonCaCompromise	CA compromised
+# TODO
+RevocationReasonCessationOfOperation	cessation of operation
+# TODO
+RevocationReasonKeyCompromise	key compromised
+# TODO
+RevocationReasonPrivilegeWithdrawn	privilege withdrawn
+# TODO
+RevocationReasonSuperseded	superseded
+# TODO
+RevocationReasonUnknown	unknown
 Revoked: {reason}	Widerrufen: {0}
 Root	Stamm
 Root CA Certificates	Stammzertifikate der Zertifizierungsstelle

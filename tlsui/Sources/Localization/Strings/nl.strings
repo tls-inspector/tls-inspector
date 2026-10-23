@@ -196,6 +196,22 @@ Reset to default settings	Reset to default settings
 # TODO
 Review or update the reminder in the Reminders app	Review or update the reminder in the Reminders app
 # TODO
+RevocationReasonAaCompromise	AA compromise
+# TODO
+RevocationReasonAffiliationChanged	affiliation changed
+# TODO
+RevocationReasonCaCompromise	CA compromised
+# TODO
+RevocationReasonCessationOfOperation	cessation of operation
+# TODO
+RevocationReasonKeyCompromise	key compromised
+# TODO
+RevocationReasonPrivilegeWithdrawn	privilege withdrawn
+# TODO
+RevocationReasonSuperseded	superseded
+# TODO
+RevocationReasonUnknown	unknown
+# TODO
 Revoked: {reason}	Revoked: {0}
 # TODO
 Root	Root

@@ -125,6 +125,14 @@ Remote Address	Adres zdalny
 Renew Certificate '{domain}'	Odnów certyfikat „{0}”
 Reset to default settings	Przywróć ustawienia domyślne
 Review or update the reminder in the Reminders app	Sprawdź lub zaktualizuj przypomnienie w aplikacji Przypomnienia
+RevocationReasonAaCompromise	kompromitacja urzędu atrybutów (AA)
+RevocationReasonAffiliationChanged	zmiana przynależności
+RevocationReasonCaCompromise	kompromitacja urzędu certyfikacji (CA)
+RevocationReasonCessationOfOperation	zakończenie działalności
+RevocationReasonKeyCompromise	kompromitacja klucza prywatnego
+RevocationReasonPrivilegeWithdrawn	cofnięcie uprawnień
+RevocationReasonSuperseded	zastąpienie nowym certyfikatem
+RevocationReasonUnknown	powód nieznany
 Revoked: {reason}	Unieważniono: {0}
 Root	Główny
 Root CA Certificates	Główne certyfikaty CA
