@@ -20,6 +20,7 @@ import Testing
 @Suite("Trust") struct RootCAAPIClientTest {
     init() {
         RootCAAPIClient.apiHost = "http://127.0.0.1:8414"
+        RootCAAPIClient.useDnsCertPin = false
     }
 
     @Test func getMetadata() async throws {

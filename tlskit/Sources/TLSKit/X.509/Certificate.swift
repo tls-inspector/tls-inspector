@@ -82,8 +82,12 @@ public struct Certificate: Identifiable, Sendable, Equatable, Hashable {
     /// - Parameter withType: The digest algorithm to use
     /// - Returns: A cryptographic representation of this certificate
     public func fingerprint(_ withType: CertificateDigestType) throws -> Data {
+        return try Certificate.fingerprint(self.x509, withType)
+    }
+
+    internal static func fingerprint(_ x509: X509, _ digestType: CertificateDigestType) throws -> Data {
         let evpMethod: OpaquePointer
-        switch withType {
+        switch digestType {
         case .md5:
             evpMethod = EVP_md5()
         case .sha1:
@@ -96,7 +100,7 @@ public struct Certificate: Identifiable, Sendable, Equatable, Hashable {
 
         var fingerprint = [UInt8](repeating: 0, count: Int(EVP_MAX_MD_SIZE))
         var fingerprintLength = UInt32(fingerprint.count)
-        guard X509_digest(self.x509, evpMethod, &fingerprint, &fingerprintLength) > 0 else {
+        guard X509_digest(x509, evpMethod, &fingerprint, &fingerprintLength) > 0 else {
             logOpenSSLError(inFile: #fileID, atLine: #line)
             printError("[\(#fileID):\(#line)] X509_digest returned nil")
             throw TLSKitError.invalidData("unable to digest certificate")

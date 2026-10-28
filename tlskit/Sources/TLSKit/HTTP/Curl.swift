@@ -15,6 +15,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import Curl
+import OpenSSL
 import Foundation
 
 private final class DebugCallbackReciever {
@@ -22,6 +23,27 @@ private final class DebugCallbackReciever {
 
     init(writeFunc: @escaping (_: LogLevel, _: String) -> Void) {
         self.writeFunc = writeFunc
+    }
+}
+
+/// SHA-256 fingerprints of raw certificate
+private final class VerifyCallbackData {
+    var expectedCertificates: [Data]
+
+    init(expectedCertificates: [Data]) {
+        self.expectedCertificates = expectedCertificates
+    }
+}
+
+private let verifyDataIndex: Int32 = CRYPTO_get_ex_new_index(CRYPTO_EX_INDEX_SSL_CTX, 0, nil, nil, nil, nil)
+
+private final class VerifyCallbackReciever {
+    var verifyFunc: SSL_verify_cb
+    var verifyData: UnsafeMutablePointer<VerifyCallbackData>
+
+    init(verifyFunc: SSL_verify_cb, verifyData: UnsafeMutablePointer<VerifyCallbackData>) {
+        self.verifyFunc = verifyFunc
+        self.verifyData = verifyData
     }
 }
 
@@ -43,17 +65,19 @@ internal final class CurlClient {
     /// Optional request body
     internal var body: Data?
     /// The maximum body size of a response. Defaults to 32MiB.
-    internal var maxBodySize: Int32 = 33_554_432
+    internal var maxBodySize: Int32
     /// The maximum number of seconds to wait before failing
-    internal var timeoutSeconds: Int32 = 5
+    internal var timeoutSeconds: Int32
     /// If HTTP redirections should be followed
-    internal var followRedirects: Bool = false
+    internal var followRedirects: Bool
+    /// Expected certificates to see in the chain. Represented as SHA-256 fingerprints of the cert.
+    internal var expectedCertificates: [Data]
     /// The URL of this handle.
     internal let url: String
 
     private var handle: UnsafeMutableRawPointer
 
-    init(url: String) throws {
+    init(url: String, maxBodySize: Int32 = 33_554_432, timeoutSeconds: Int32 = 5, followRedirects: Bool = false, expectedCertificates: [Data] = []) throws {
         printDebug("[\(#fileID):\(#line)] curl_global_init: \(url)")
 
         curl_global_init(Int(CURL_GLOBAL_DEFAULT))
@@ -69,6 +93,10 @@ internal final class CurlClient {
 
         self.url = url
         self.handle = curl
+        self.maxBodySize = maxBodySize
+        self.timeoutSeconds = timeoutSeconds
+        self.followRedirects = followRedirects
+        self.expectedCertificates = expectedCertificates
     }
 
     /// Send an HTTP GET request to the URL
@@ -203,6 +231,65 @@ internal final class CurlClient {
             curl_easy_setopt_int(self.handle, CURLOPT_VERBOSE, 1)
             curl_easy_setopt_debug_function(self.handle, CURLOPT_DEBUGFUNCTION, debugCallback)
         }
+
+        // TLS Verify callback, used to provide additional certificate verification if requested by the caller
+        let verifyCallback: SSL_verify_cb = { (_, store_ptr) -> Int32 in
+            guard let storeCtx = store_ptr else { return 0 }
+
+            let chain = X509_STORE_CTX_get0_chain(store_ptr)
+
+            // Have to get the user data off the parent *SSL object
+            guard let sslRaw = X509_STORE_CTX_get_ex_data(storeCtx, SSL_get_ex_data_X509_STORE_CTX_idx()) else { return 0 }
+            let ssl = OpaquePointer(sslRaw)
+            guard let sslCtx = SSL_get_SSL_CTX(ssl), let raw = SSL_CTX_get_ex_data(sslCtx, verifyDataIndex) else { return 0 }
+            let verifyData = raw.assumingMemoryBound(to: VerifyCallbackData.self).pointee
+
+            if verifyData.expectedCertificates.isEmpty {
+                // No extra verification requested
+                return 1
+            }
+
+            // For each cert in the chain, check if its fingerprint (sha256) is present in the expectedCertificates list
+            for i in 0..<OPENSSL_sk_num(chain) {
+                guard let cert: X509 = OpaquePointer(to: OPENSSL_sk_value(chain, i)) else {
+                    return 0
+                }
+
+                guard let fingerprint = try? Certificate.fingerprint(cert, .sha256) else {
+                    return 0
+                }
+
+                if verifyData.expectedCertificates.contains(fingerprint) {
+                    return 1
+                }
+            }
+
+            return 0
+        }
+
+        let verifyData = UnsafeMutablePointer<VerifyCallbackData>.allocate(capacity: 1)
+        verifyData.initialize(to: VerifyCallbackData(expectedCertificates: self.expectedCertificates))
+        defer {
+            verifyData.deinitialize(count: 1)
+            verifyData.deallocate()
+        }
+
+        let verifyCallbackReciever = VerifyCallbackReciever(verifyFunc: verifyCallback, verifyData: verifyData)
+
+        let ctxCallback: curl_ssl_ctx_callback = { (_, sslctxPtr, userdata) -> CURLcode in
+            guard let sslctxPtr = sslctxPtr, let userdata = userdata else { return CURLE_FAILED_INIT }
+
+            print("[CHECK] curl_ssl_ctx_callback")
+            let sslctx = OpaquePointer(sslctxPtr)
+
+            let receiver = Unmanaged<VerifyCallbackReciever>.fromOpaque(userdata).takeUnretainedValue()
+
+            SSL_CTX_set_verify(sslctx, SSL_VERIFY_PEER, receiver.verifyFunc)
+            SSL_CTX_set_ex_data(sslctx, 1, receiver.verifyData)
+            return CURLE_OK
+        }
+        curl_easy_setopt_ssl_ctx_function(self.handle, CURLOPT_SSL_CTX_FUNCTION, ctxCallback)
+        curl_easy_setopt_pointer(self.handle, CURLOPT_SSL_CTX_DATA, Unmanaged.passRetained(verifyCallbackReciever).toOpaque())
 
         // Header callback, repeatedly called by curl with chunks of header data. Writes to a NSMutableData.
         let headerCallback: curl_write_callback = { (ptr, size, nmemb, userdata) -> Int in
