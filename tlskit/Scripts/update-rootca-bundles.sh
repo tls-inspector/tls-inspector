@@ -17,19 +17,19 @@ fi
 echo "Updating root CA bundles to ${LATEST_VERSION}..."
 
 curl -A "tls-inspector/tlskit" -Ss https://api.tlsinspector.com/rootca/metadata/${LATEST_VERSION} > bundle_metadata.json
-curl -A "tls-inspector/tlskit" -OSs https://api.tlsinspector.com/rootca/asset/${LATEST_VERSION}/bundle_metadata.json.sig
+curl -A "tls-inspector/tlskit" -OSs https://api.tlsinspector.com/rootca/asset/${LATEST_VERSION}/bundle_metadata.json.mldsa.sig
 
-echo -n "Validating bundle_metadata.json... "
-openssl dgst -sha256 -verify signing_key.pem -signature bundle_metadata.json.sig bundle_metadata.json
+printf "Validating bundle_metadata.json... "
+openssl dgst -verify mldsa_signing_key.pem -signature bundle_metadata.json.mldsa.sig bundle_metadata.json
 
 function download_bundle {
     NAME=$1
 
     curl -A "tls-inspector/tlskit" -OSs https://api.tlsinspector.com/rootca/asset/${LATEST_VERSION}/${NAME}_ca_bundle.pem
-    curl -A "tls-inspector/tlskit" -OSs https://api.tlsinspector.com/rootca/asset/${LATEST_VERSION}/${NAME}_ca_bundle.pem.sig
+    curl -A "tls-inspector/tlskit" -OSs https://api.tlsinspector.com/rootca/asset/${LATEST_VERSION}/${NAME}_ca_bundle.pem.mldsa.sig
 
-    echo -n "Validating ${NAME}_ca_bundle.pem... "
-    openssl dgst -sha256 -verify signing_key.pem -signature ${NAME}_ca_bundle.pem.sig ${NAME}_ca_bundle.pem
+    printf "Validating ${NAME}_ca_bundle.pem... "
+    openssl dgst -verify mldsa_signing_key.pem -signature ${NAME}_ca_bundle.pem.mldsa.sig ${NAME}_ca_bundle.pem
 }
 
 download_bundle apple

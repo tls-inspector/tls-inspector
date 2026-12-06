@@ -204,27 +204,29 @@ internal final class CurlClient {
 
         // Debug callback, takes in debug events from curl to capture them by our logger. Only used
         // if the log level is debug.
-        let debugCallback: curl_debug_callback = { (_, type, data, _, userdata) -> Int32 in
-            if data == nil {
-                printError("[\(#fileID):\(#line)] Nil data")
-                return 0
-            }
+        let debugCallback: curl_debug_callback = { (_, type, data, size, userdata) -> Int32 in
+            guard let data, size > 0 else { return 0 }
             guard let recieverPtr = userdata?.assumingMemoryBound(to: DebugCallbackReciever.self) else {
                 printError("[\(#fileID):\(#line)] Unable to cast userdata to debug callback reciever")
                 return 0
             }
-            let logLine = String(cString: data!).trimmingCharacters(in: .newlines)
+            let bytes = UnsafeRawBufferPointer(start: data, count: size)
+            let logLine = String(decoding: bytes, as: UTF8.self).trimmingCharacters(in: .newlines)
 
+            let prefix: String
             switch type {
             case CURLINFO_TEXT:
-                recieverPtr.pointee.writeFunc(.Debug, "[\(#fileID):\(#line)] [CURL]: \(logLine)")
+                prefix = ""
             case CURLINFO_HEADER_OUT:
-                recieverPtr.pointee.writeFunc(.Debug, "[\(#fileID):\(#line)] [CURL]: > \(logLine)")
+                prefix = ">"
             case CURLINFO_HEADER_IN:
-                recieverPtr.pointee.writeFunc(.Debug, "[\(#fileID):\(#line)] [CURL]: < \(logLine)")
+                prefix = "<"
             default:
-                break
+                return 0
             }
+
+            recieverPtr.pointee.writeFunc(.Debug, "[\(#fileID):\(#line)] [CURL]: \(prefix) \(logLine)")
+
             return 0
         }
         if log?.getLevel() == .Debug {

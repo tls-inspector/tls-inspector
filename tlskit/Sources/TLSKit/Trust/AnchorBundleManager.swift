@@ -160,7 +160,7 @@ public final class AnchorBundleManager: NSObject, Sendable, URLSessionDelegate {
 
         for fileName in self.bundleFiles {
             let filePath = self.downloadedBundleDirectory.appendingPathComponent(fileName)
-            let signatureName = fileName + ".sig"
+            let signatureName = fileName + ".mldsa.sig"
             let signaturePath = self.downloadedBundleDirectory.appendingPathComponent(signatureName)
 
             if !FileManager.default.fileExists(atPath: filePath.path) {
@@ -258,15 +258,6 @@ public final class AnchorBundleManager: NSObject, Sendable, URLSessionDelegate {
             return false
         }
 
-        guard let mctx = EVP_MD_CTX_new() else {
-            logOpenSSLError(inFile: #fileID, atLine: #line)
-            printError("[\(#fileID):\(#line)] EVP_MD_CTX_new returned nil")
-            return false
-        }
-        defer {
-            EVP_MD_CTX_free(mctx)
-        }
-
         guard let keyBio = try? AnchorBundleSigningKey.data(using: .utf8)?.toBIO() else {
             return false
         }
@@ -283,16 +274,23 @@ public final class AnchorBundleManager: NSObject, Sendable, URLSessionDelegate {
             EVP_PKEY_free(pubKey)
         }
 
-        var pctx: OpaquePointer?
-        if EVP_DigestVerifyInit(mctx, &pctx, EVP_sha256(), nil, pubKey) <= 0 {
+        guard let ctx = EVP_PKEY_CTX_new_from_pkey(nil, pubKey, nil) else {
             logOpenSSLError(inFile: #fileID, atLine: #line)
-            printError("[\(#fileID):\(#line)] EVP_DigestVerifyInit returned nil")
+            printError("[\(#fileID):\(#line)] EVP_MD_CTX_new returned nil")
             return false
         }
 
+        guard let sig = EVP_SIGNATURE_fetch(nil, "ML-DSA-65", nil) else {
+            logOpenSSLError(inFile: #fileID, atLine: #line)
+            printError("[\(#fileID):\(#line)] EVP_SIGNATURE_fetch returned nil")
+            return false
+        }
+
+        EVP_PKEY_verify_message_init(ctx, sig, nil)
+
         let status = signatureData.withUnsafeBytes { sigBuf in
             return fileData.withUnsafeBytes { fileBuf in
-                return EVP_DigestVerify(mctx, sigBuf.baseAddress, signatureData.count, fileBuf.baseAddress, fileData.count)
+                return EVP_PKEY_verify(ctx, sigBuf.baseAddress, signatureData.count, fileBuf.baseAddress, fileData.count)
             }
         }
 
