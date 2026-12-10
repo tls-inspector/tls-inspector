@@ -24,7 +24,7 @@ internal extension TimeZone {
 }
 
 internal extension Date {
-    static func from(ASN1_GENERALIZEDTIME o: UnsafePointer<ASN1_GENERALIZEDTIME>) -> Date? {
+    static func from(ASN1_GENERALIZEDTIME o: OpaquePointer) -> Date? {
         guard let expiryTimeStr = NSString(utf8String: ASN1_STRING_get0_data(o)) else {
             return nil
         }
@@ -61,7 +61,7 @@ internal extension Date {
         return date
     }
 
-    static func from(ASN1_TIME o: UnsafePointer<ASN1_TIME>) -> Date? {
+    static func from(ASN1_TIME o: OpaquePointer) -> Date? {
         guard let data = ASN1_TIME_to_generalizedtime(o, nil) else {
             return nil
         }

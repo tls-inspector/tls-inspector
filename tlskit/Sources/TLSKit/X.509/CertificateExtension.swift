@@ -52,13 +52,13 @@ public struct CertificateExtension: Sendable, Equatable, Comparable {
         }
 
         let critical = X509_EXTENSION_get_critical(ext)
-        guard var value = X509_EXTENSION_get_data(ext) else {
+        guard let value = X509_EXTENSION_get_data(ext) else {
             return nil
         }
 
         let stringValue = String.from(asn1: value)
 
-        guard let data = Data.from(asn1OctetString: value) else {
+        guard let data = Data.from(asn1: value) else {
             return nil
         }
 

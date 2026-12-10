@@ -257,13 +257,13 @@ public struct Certificate: Identifiable, Sendable, Equatable, Hashable {
             throw TLSKitError.invalidCertificate("Invalid or unsupported public key: \(error.localizedDescription)")
         }
 
-        if let subjectId = X509_get_ext_d2i(x509, NID_subject_key_identifier, nil, nil)?.assumingMemoryBound(to: ASN1_OCTET_STRING.self) {
-            self.subjectKeyId = Data.from(asn1OctetString: subjectId)
+        if let subjectId = X509_get_ext_d2i(x509, NID_subject_key_identifier, nil, nil) {
+            self.subjectKeyId = Data.from(asn1: OpaquePointer(subjectId))
         } else {
             self.subjectKeyId = nil
         }
         if let authorityId = X509_get_ext_d2i(x509, NID_authority_key_identifier, nil, nil)?.assumingMemoryBound(to: AUTHORITY_KEYID_st.self), let keyId = authorityId.pointee.keyid {
-            self.authorityKeyId = Data.from(asn1OctetString: keyId)
+            self.authorityKeyId = Data.from(asn1: keyId)
         } else {
             self.authorityKeyId = nil
         }

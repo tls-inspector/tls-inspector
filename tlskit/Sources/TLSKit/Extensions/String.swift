@@ -42,28 +42,15 @@ internal extension String {
         }
     }
 
-    static func from(asn1: UnsafePointer<ASN1_STRING>) -> String? {
+    static func from(asn1: OpaquePointer) -> String? {
         guard let data = ASN1_STRING_get0_data(asn1) else {
             return nil
         }
 
-        return String(cString: data)
-    }
+        let length = ASN1_STRING_get_length(asn1)
+        let bytes = UnsafeRawBufferPointer(start: data, count: length)
 
-    static func from(asn1OctetString: UnsafePointer<ASN1_OCTET_STRING>) -> String? {
-        guard let data = asn1OctetString.pointee.data else {
-            return nil
-        }
-
-        return String(cString: data)
-    }
-
-    static func from(asn1UTFString: UnsafePointer<ASN1_UTF8STRING>) -> String? {
-        guard let data = asn1UTFString.pointee.data else {
-            return nil
-        }
-
-        return String(cString: data)
+        return String(decoding: bytes, as: UTF8.self)
     }
 
     static func from(obj: OpaquePointer, maxLength: Int, numerical: Bool = false) -> String? {

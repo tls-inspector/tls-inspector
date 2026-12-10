@@ -19,9 +19,9 @@ import Foundation
 // This file is modified by the update-root-ca-bundles.sh script
 
 #if DEBUG
-nonisolated(unsafe) internal var EmbeddedAnchorBundleVersion = "bundle_2026103119"
+nonisolated(unsafe) internal var EmbeddedAnchorBundleVersion = "bundle_2026120712"
 #else
-internal let EmbeddedAnchorBundleVersion = "bundle_2026103119"
+internal let EmbeddedAnchorBundleVersion = "bundle_2026120712"
 #endif
 
 internal let AnchorBundleSigningKey = """

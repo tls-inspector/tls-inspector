@@ -1,5 +1,5 @@
 {
-  "originHash" : "b358be823fbc9d878aaa420eb4b69d247bf51bab6f416faf50e1d363e110ecf6",
+  "originHash" : "7b80e4e0ad0d3d869a6ae6a6a113782bf9d721d34dc743297b4cdd1ac1a522a9",
   "pins" : [
     {
       "identity" : "dnskit",
@@ -15,6 +15,14 @@
       "location" : "https://github.com/dns-inspector/IDNARules-Swift.git",
       "state" : {
         "revision" : "7f47c398379e46f324bb82f803829026c48763d0"
+      }
+    },
+    {
+      "identity" : "tlskit-external-dependencies",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/tls-inspector/tlskit-external-dependencies",
+      "state" : {
+        "revision" : "5ee2a07acfe9d0cfb50808da4bcc9cfb78a519c9"
       }
     }
   ],

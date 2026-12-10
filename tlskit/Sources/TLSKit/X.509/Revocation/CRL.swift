@@ -111,13 +111,13 @@ internal final class CRLManager {
 
         printDebug("[\(#fileID):\(#line)] Certificate present on CRL")
 
-        guard let reasonEnum = X509_REVOKED_get_ext_d2i(revoked, NID_crl_reason, nil, nil)?.assumingMemoryBound(to: ASN1_ENUMERATED.self) else {
+        guard let reasonEnum = X509_REVOKED_get_ext_d2i(revoked, NID_crl_reason, nil, nil) else {
             logOpenSSLError(inFile: #fileID, atLine: #line)
             printError("[\(#fileID):\(#line)] X509_REVOKED_get_ext_d2i returned nil")
             return .failure(.invalidData("Invalid CRL data"))
         }
 
-        let reason = ASN1_ENUMERATED_get(reasonEnum)
+        let reason = ASN1_ENUMERATED_get(OpaquePointer(reasonEnum))
 
         var revokedAt: Date?
         if let v = X509_REVOKED_get0_revocationDate(revoked) {

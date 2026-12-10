@@ -87,7 +87,7 @@ public struct CertificateBundle: Sendable {
             }
             certs.append(cert)
 
-            if let rawSubjectId = X509_get_ext_d2i(x509, NID_subject_key_identifier, nil, nil)?.assumingMemoryBound(to: ASN1_OCTET_STRING.self), let subjectId = Data.from(asn1OctetString: rawSubjectId)?.hexEncodedString() {
+            if let rawSubjectId = X509_get_ext_d2i(x509, NID_subject_key_identifier, nil, nil), let subjectId = Data.from(asn1: OpaquePointer(rawSubjectId))?.hexEncodedString() {
                 keyIdMap[subjectId] = Int(i)
             }
 

@@ -32,18 +32,14 @@ internal extension Data {
         self.init(bytes)
     }
 
-    static func from(asn1: UnsafePointer<ASN1_STRING>) -> Data? {
+    static func from(asn1: OpaquePointer) -> Data? {
         guard let data = ASN1_STRING_get0_data(asn1) else {
             return nil
         }
 
-        let length = ASN1_STRING_length(asn1)
+        let length = ASN1_STRING_get_length(asn1)
 
         return Data(bytes: data, count: Int(length))
-    }
-
-    static func from(asn1OctetString: UnsafePointer<ASN1_OCTET_STRING>) -> Data? {
-        return Data(bytes: asn1OctetString.pointee.data, count: Int(asn1OctetString.pointee.length))
     }
 
     struct HexEncodingOptions: OptionSet {

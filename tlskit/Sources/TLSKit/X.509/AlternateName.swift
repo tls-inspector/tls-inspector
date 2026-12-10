@@ -62,11 +62,10 @@ public enum AlternateName: Sendable, Hashable {
                     sans.append(.uri(uri))
                 }
             case GEN_IPADD:
-                let addrLen = value.pointee.d.ip.pointee.length
-                guard let data = value.pointee.d.ip.pointee.data else {
+                guard let data = Data.from(asn1: value.pointee.d.ip) else {
                     break
                 }
-                if let ipaddr = try? IPAddress(Data(bytes: data, count: Int(addrLen))) {
+                if let ipaddr = try? IPAddress(data) {
                     sans.append(.ipAddress(ipaddr))
                 }
             default:

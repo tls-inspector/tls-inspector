@@ -152,9 +152,9 @@ internal final class OCSPManager {
 
         var status: Int32 = 0
         var reason: Int32 = 0
-        var revtime: UnsafeMutablePointer<ASN1_GENERALIZEDTIME>!
-        var thisupd: UnsafeMutablePointer<ASN1_GENERALIZEDTIME>! // not used
-        var nextupd: UnsafeMutablePointer<ASN1_GENERALIZEDTIME>! // not used
+        var revtime: OpaquePointer!
+        var thisupd: OpaquePointer! // not used
+        var nextupd: OpaquePointer! // not used
         if OCSP_resp_find_status(resp, certId, &status, &reason, &revtime, &thisupd, &nextupd) == 0 {
             logOpenSSLError(inFile: #fileID, atLine: #line)
             printError("[\(#fileID):\(#line)] OCSP_resp_find_status unsuccessful")

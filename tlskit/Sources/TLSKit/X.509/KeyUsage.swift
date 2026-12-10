@@ -63,13 +63,13 @@ public enum BasicKeyUsage: String, CaseIterable, Sendable {
     case decipherOnly
 
     internal static func fromCertificate(_ x509: X509) -> [BasicKeyUsage]? {
-        guard let keyUsage = X509_get_ext_d2i(x509, NID_key_usage, nil, nil)?.assumingMemoryBound(to: ASN1_BIT_STRING.self) else {
+        guard let keyUsage = X509_get_ext_d2i(x509, NID_key_usage, nil, nil) else {
             return nil
         }
 
         var values: [BasicKeyUsage] = []
 
-        for i in 0..<BasicKeyUsage.allCases.count where ASN1_BIT_STRING_get_bit(keyUsage, Int32(i)) != 0  {
+        for i in 0..<BasicKeyUsage.allCases.count where ASN1_BIT_STRING_get_bit(OpaquePointer(keyUsage), Int32(i)) != 0  {
             values.append(BasicKeyUsage.allCases[i])
         }
 
