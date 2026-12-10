@@ -30,7 +30,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/tls-inspector/tlskit-external-dependencies", revision: "73d53cbec7991a61bbc20bd01fb34f8e19dfe1f1"),
+        .package(url: "https://github.com/tls-inspector/tlskit-external-dependencies", revision: "5ee2a07acfe9d0cfb50808da4bcc9cfb78a519c9"),
         .package(url: "https://github.com/dns-inspector/dnskit", revision: "1277f41964f29c4b088815fdc98d2b358a2c163e"),
     ],
     targets: [
