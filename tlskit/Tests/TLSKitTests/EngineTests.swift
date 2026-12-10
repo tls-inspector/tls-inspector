@@ -30,7 +30,7 @@ let testEngines: [TLSEngine] = [
 @Suite("Engine Tests", .serialized) struct EngineTests {
     @Test("Basic Inspection", arguments: testEngines) func inspect(engineType: TLSEngine) async throws {
         let session = InspectionSession(engineType: TLSKit.EngineType(rawValue: engineType.rawValue)!)
-        let request = InspectionRequest(address: "20.47.87.112", serverName: "dns.tlsinspector.com", ipVersion: .ipv4)
+        let request = InspectionRequest(address: "23.183.104.229", serverName: "tlsinspector.com", ipVersion: .ipv4)
         let result = try await session.execute(request)
         #expect(result.tlsConnection.trust == .trusted)
         #expect(result.tlsConnection.certificates.count >= 3)
@@ -60,7 +60,7 @@ let testEngines: [TLSEngine] = [
 
     @Test("Basic Inspection with OCSP", arguments: testEngines) func inspectWithOCSP(engineType: TLSEngine) async throws {
         let session = InspectionSession(engineType: TLSKit.EngineType(rawValue: engineType.rawValue)!)
-        let request = InspectionRequest(address: "20.157.26.77", serverName: "tlsinspector.com", checkOCSP: true, ipVersion: .ipv4)
+        let request = InspectionRequest(address: "23.183.104.229", serverName: "tlsinspector.com", checkOCSP: true, ipVersion: .ipv4)
         let result = try await session.execute(request)
         #expect(result.tlsConnection.trust == .trusted)
         #expect(result.tlsConnection.certificates.count >= 3)

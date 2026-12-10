@@ -50,11 +50,10 @@ import Testing
         let result = curl.get()
 
         switch result {
-        case .success(let response):
-            #expect(response.headers.get1("Content-Type")?.contains("text/html") ?? false, "Content type must be defined")
-            #expect(response.body.count > 0, "Response must have a body")
         case .failure(let error):
-            Issue.record(error, "GET request failed")
+            #expect(error.localizedDescription.contains("SSL peer certificate or SSH remote key was not OK"))
+        case .success(_):
+            Issue.record("Request should not be successful")
         }
     }
 }

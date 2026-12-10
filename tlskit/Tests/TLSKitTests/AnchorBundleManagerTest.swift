@@ -19,7 +19,7 @@ import Testing
 
 @Suite("Trust") struct AnchorBundleManagerTest {
     init() {
-        RootCAAPIClient.apiHost = "http://127.0.0.1:8414"
+        TLSInspectorAPI.apiHost = "http://127.0.0.1:8414"
         AnchorBundleManager.shared.ignoreOlderEmbeddedBundled = true
     }
 

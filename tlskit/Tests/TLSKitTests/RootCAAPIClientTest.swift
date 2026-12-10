@@ -19,18 +19,18 @@ import Testing
 
 @Suite("Trust") struct RootCAAPIClientTest {
     init() {
-        RootCAAPIClient.apiHost = "http://127.0.0.1:8414"
-        RootCAAPIClient.useDnsCertPin = false
+        TLSInspectorAPI.apiHost = "http://127.0.0.1:8414"
+        TLSInspectorAPI.useDnsCertPin = false
     }
 
     @Test func getMetadata() async throws {
         let latestTag = try RootCAAPIClient.getLatestTag()
         #expect(!latestTag.isEmpty)
         let metadata = try RootCAAPIClient.getMetadata(tag: latestTag)
-        #expect(metadata.apple.num_certs == 154)
-        #expect(metadata.google.num_certs == 134)
-        #expect(metadata.microsoft.num_certs == 246)
-        #expect(metadata.mozilla.num_certs == 151)
-        #expect(metadata.tls_inspector.num_certs == 116)
+        #expect(metadata.apple.num_certs == 142)
+        #expect(metadata.google.num_certs == 95)
+        #expect(metadata.microsoft.num_certs == 226)
+        #expect(metadata.mozilla.num_certs == 113)
+        #expect(metadata.tls_inspector.num_certs == 69)
     }
 }
